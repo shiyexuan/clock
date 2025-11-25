@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>考试倒计时</title>
+  <meta name="description" content="移动优先的考试倒计时：设置时长并从当前时刻开始；支持暂停/继续、重置、结束时间显示、环形进度、到时提示音与振动。" />
+  <meta name="theme-color" content="#E6F3FF" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="safe-area">
+    <main class="container">
+      <section class="card" aria-label="考试倒计时">
+        <header class="brand">
+          <h1>考试倒计时</h1>
+        </header>
+
+        <div class="timer-wrapper">
+          <!-- SVG 进度环（逆时针旋转-90度使起点在顶部） -->
+          <svg class="progress-ring" width="240" height="240" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="ring-track" cx="60" cy="60" r="54"></circle>
+            <circle class="ring-progress" cx="60" cy="60" r="54"></circle>
+          </svg>
+
+          <!-- 大号倒计时显示 -->
+          <div class="timer-display" role="timer" aria-live="polite" aria-atomic="true">
+            <span id="timeText" title="倒计时">00:00:00</span>
+          </div>
+        </div>
+
+        <!-- 预计结束时间 -->
+        <div class="ends-line">
+          <span id="endsAt">结束时间：—</span>
+        </div>
+
+        <form id="controlsForm" class="controls" autocomplete="off">
+          <!-- 时长输入 -->
+          <fieldset class="durations">
+            <legend>时长</legend>
+            <div class="duration-row">
+              <label for="hours">小时</label>
+              <input id="hours" name="hours" type="number" inputmode="numeric" min="0" max="12" step="1" value="0" />
+            </div>
+            <div class="duration-row">
+              <label for="minutes">分钟</label>
+              <input id="minutes" name="minutes" type="number" inputmode="numeric" min="0" max="59" step="1" value="30" />
+            </div>
+            <div class="duration-row">
+              <label for="seconds">秒</label>
+              <input id="seconds" name="seconds" type="number" inputmode="numeric" min="0" max="59" step="1" value="0" />
+            </div>
+          </fieldset>
+
+          <!-- 快捷预设 -->
+          <div class="presets" aria-label="快捷预设">
+            <button type="button" data-preset="1800000" title="30 分钟">30m</button>
+            <button type="button" data-preset="3600000" title="60 分钟">60m</button>
+            <button type="button" data-preset="5400000" title="90 分钟">90m</button>
+            <button type="button" data-preset="7200000" title="120 分钟">120m</button>
+          </div>
+
+          <!-- 控制按钮 -->
+          <div class="actions">
+            <button type="button" id="startBtn" class="primary">开始</button>
+            <button type="button" id="pauseResumeBtn">暂停</button>
+            <button type="button" id="resetBtn" class="ghost">重置</button>
+          </div>
+
+          <!-- 提醒开关 -->
+          <div class="toggles">
+            <label class="toggle" for="soundToggle">
+              <input type="checkbox" id="soundToggle" checked />
+              <span>结束时播放提示音</span>
+            </label>
+            <label class="toggle" for="vibrateToggle">
+              <input type="checkbox" id="vibrateToggle" checked />
+              <span>结束时手机振动</span>
+            </label>
+          </div>
+        </form>
+
+        <p class="tip">提示：后台或锁屏也会继续计时；刷新页面将自动恢复当前倒计时。</p>
+        <div id="message" role="alert" aria-live="polite" class="message"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
