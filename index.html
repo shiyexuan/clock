@@ -16,6 +16,19 @@
           <h1>考试倒计时</h1>
         </header>
 
+        <section class="clock-wrapper" aria-label="当前时间">
+          <svg class="analog-clock" width="240" height="240" viewBox="0 0 120 120" aria-hidden="false">
+            <circle class="clock-face" cx="60" cy="60" r="56"></circle>
+            <g id="ticksGroup" class="clock-ticks"></g>
+            <g class="hands">
+              <line id="handHour" class="hand hour" x1="60" y1="60" x2="60" y2="42"></line>
+              <line id="handMinute" class="hand minute" x1="60" y1="60" x2="60" y2="28"></line>
+              <line id="handSecond" class="hand second" x1="60" y1="60" x2="60" y2="22"></line>
+            </g>
+            <circle class="clock-center" cx="60" cy="60" r="2.5"></circle>
+          </svg>
+        </section>
+
         <div class="timer-wrapper">
           <!-- SVG 进度环（逆时针旋转-90度使起点在顶部） -->
           <svg class="progress-ring" width="240" height="240" viewBox="0 0 120 120" aria-hidden="true">
@@ -35,6 +48,26 @@
         </div>
 
         <form id="controlsForm" class="controls" autocomplete="off">
+          <div class="mode" role="radiogroup" aria-label="模式">
+            <label class="mode-option" for="modeDuration">
+              <input type="radio" name="mode" id="modeDuration" value="duration" checked />
+              <span>按时长</span>
+            </label>
+            <label class="mode-option" for="modeSchedule">
+              <input type="radio" name="mode" id="modeSchedule" value="schedule" />
+              <span>按时间段</span>
+            </label>
+          </div>
+
+          <fieldset class="clockbase">
+            <legend>表盘时间</legend>
+            <div class="duration-row">
+              <label for="clockBase">表盘时间</label>
+              <input id="clockBase" name="clockBase" type="time" step="60" placeholder="例如 09:00" />
+            </div>
+            <p class="note">注：表盘不跟随系统时间；开始后按此时间推进。</p>
+          </fieldset>
+
           <!-- 时长输入 -->
           <fieldset class="durations">
             <legend>时长</legend>
@@ -50,6 +83,19 @@
               <label for="seconds">秒</label>
               <input id="seconds" name="seconds" type="number" inputmode="numeric" min="0" max="59" step="1" value="0" />
             </div>
+          </fieldset>
+
+          <fieldset class="schedule hidden">
+            <legend>时间段</legend>
+            <div class="duration-row">
+              <label for="startTime">开始时间</label>
+              <input id="startTime" name="startTime" type="time" step="60" />
+            </div>
+            <div class="duration-row">
+              <label for="endTime">结束时间</label>
+              <input id="endTime" name="endTime" type="time" step="60" />
+            </div>
+            <p class="note">注：以当天为准；结束时间需晚于开始时间。</p>
           </fieldset>
 
           <!-- 快捷预设 -->

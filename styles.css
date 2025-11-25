@@ -145,6 +145,37 @@ button:focus-visible { box-shadow: 0 0 0 3px rgba(255, 214, 165, 0.6); }
 .tip { text-align: center; font-size: clamp(12px, 3.2vw, 14px); color: var(--muted); }
 .message { min-height: 20px; text-align: center; color: #8A3E2E; font-size: clamp(12px, 3.2vw, 14px); }
 
-@media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; }
-}
+/* 新增：模拟时钟（Analog Clock） */
+.clock-wrapper { display: grid; place-items: center; }
+.analog-clock { width: 240px; height: 240px; }
+.clock-face { fill: rgba(255,255,255,0.58); stroke: rgba(126,200,227,0.45); stroke-width: 1.5; }
+.clock-center { fill: var(--text); opacity: 0.85; }
+.clock-ticks line { stroke: rgba(43, 58, 72, 0.35); stroke-linecap: round; stroke-width: 2; }
+.hand { stroke-linecap: round; }
+.hand.hour { stroke: rgba(43,58,72,0.9); stroke-width: 3.5; }
+.hand.minute { stroke: var(--sky); stroke-width: 2.6; }
+.hand.second { stroke: var(--apricot); stroke-width: 1.8; }
+
+/* 新增：模式切换单选组 */
+.mode { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; align-items: center; }
+.mode-option { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.7); border: 1px solid rgba(126,200,227,0.35); border-radius: 12px; padding: 8px 12px; }
+.mode-option input { width: 20px; height: 20px; accent-color: var(--mint); }
+.mode-option span { font-size: clamp(14px, 3.8vw, 16px); color: var(--text); font-weight: 600; }
+
+/* 新增：时间段配置 */
+.schedule { border: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.schedule legend { font-size: clamp(12px, 3.2vw, 14px); color: var(--muted); margin-bottom: 4px; }
+.schedule .note { margin: 0; font-size: clamp(12px, 3.2vw, 13px); color: var(--muted); }
+
+/* 新增：统一的两列行样式（用于时长和时间段） */
+.duration-row { display: grid; grid-template-columns: minmax(64px, 96px) 1fr; align-items: center; column-gap: 8px; }
+.duration-row label { margin: 0; font-size: clamp(12px, 3.2vw, 14px); color: var(--muted); }
+.duration-row input[type="number"], .duration-row input[type="time"] { width: 100%; }
+
+/* 新增：隐藏工具类 */
+.hidden { display: none !important; }
+
+/* 新增：表盘时间配置，与 schedule 一致 */
+.clockbase { border: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.clockbase legend { font-size: clamp(12px, 3.2vw, 14px); color: var(--muted); margin-bottom: 4px; }
+.clockbase .note { margin: 0; font-size: clamp(12px, 3.2vw, 13px); color: var(--muted); }
